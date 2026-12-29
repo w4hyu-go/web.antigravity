@@ -1,46 +1,494 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="id">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>yuu</title>
-    <link rel="stylesheet" href="gaya.css">
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>LianHua — Nonton Donghua Legal Sub Indo (Maks 720p HD)</title>
+  <meta
+    name="description"
+    content="Katalog & portal nonton donghua (animasi China) legal dengan subtitle Bahasa Indonesia, pilihan genre beragam, jadwal tayang harian, daftar sedang ramai ditonton, dan pengaturan resolusi maksimal 720p HD."
+  />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Noto+Serif+SC:wght@500;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap"
+    rel="stylesheet"
+  />
+  <link rel="stylesheet" href="styles.css" />
 </head>
 <body>
-    <h1 class="codelabz">halo semua</h1>
-    <h1 class="yes">yuu</h1>
+  <!-- Header / Navbar -->
+  <header class="site-header" id="siteHeader">
+    <div class="container header-inner">
+      <a href="#beranda" class="brand" aria-label="Beranda LianHua">
+        <span class="brand-mark" aria-hidden="true">莲</span>
+        <span class="brand-text">
+          <strong>LianHua</strong>
+          <small>Donghua Legal • Sub ID</small>
+        </span>
+      </a>
 
-    <main class="text-list">
-        <div class="text-card slo"><h2>nyawit 1</h2></div>
-        <div class="text-card alo"><h2>nyawit 2</h2></div>
-        <div class="text-card alo2"><h2>nyawit 3</h2></div>
-        <div class="text-card alo4"><h2>nyawit 4</h2></div>
-        <div class="text-card alo5"><h2>nyawit 5</h2></div>
-        <div class="text-card hello"><h2>nyawit 6</h2></div>
-        <div class="text-card world"><h2>nyawit 7</h2></div>
-        <div class="text-card ap"><h2>nyawit 8</h2></div>
-        <div class="text-card ad"><h2>nyawit 9</h2></div>
-        <div class="text-card add"><h2>nyawit 10</h2></div>
-        <div class="text-card take"><h2>nyawit 11</h2></div>
-        <div class="text-card delete"><h2>nyawit 12</h2></div>
-        <div class="text-card ukm"><h2>nyawit 13</h2></div>
-        <div class="text-card CTRL"><h2>nyawit 14</h2></div>
-        <div class="text-card code"><h2>nyawit 15</h2></div>
-        <div class="text-card ad2"><h2>nyawit 16</h2></div>
-        <div class="text-card ri"><h2>nyawit 17</h2></div>
-        <div class="text-card min"><h2>nyawit 18</h2></div>
-        <div class="text-card hie"><h2>nyawit 19</h2></div>
-        <div class="text-card hello2"><h2>nyawit 20</h2></div>
-        <div class="text-card class1"><h2>nyawit 21</h2></div>
-        <div class="text-card class2"><h2>nyawit 22</h2></div>
-        <div class="text-card class3"><h2>nyawit 23</h2></div>
-        <div class="text-card class4"><h2>nyawit 24</h2></div>
-        <div class="text-card class5"><h2>nyawit 25</h2></div>
-        <div class="text-card class6"><h2>nyawit 26</h2></div>
-        <div class="text-card card-27"><h2>nyawit 27</h2></div>
-        <div class="text-card card-28"><h2>nyawit 28</h2></div>
-        <div class="text-card card-29"><h2>nyawit 29</h2></div>
-        <div class="text-card card-30"><h2>nyawit 30</h2></div>
-    </main>
+      <nav class="main-nav" aria-label="Navigasi utama">
+        <a href="#beranda" class="nav-link active">Beranda</a>
+        <a href="#ramai" class="nav-link">Sedang Ramai</a>
+        <a href="#katalog" class="nav-link">Genre & Katalog</a>
+        <a href="#jadwal" class="nav-link">Jadwal Tayang</a>
+        <a href="#legal" class="nav-link">Platform Legal</a>
+      </nav>
+
+      <div class="header-actions">
+        <button type="button" class="icon-btn" id="openSearchBtn" title="Cari donghua (Ctrl+K)" aria-label="Cari donghua">
+          <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+            <circle cx="11" cy="11" r="7"></circle>
+            <line x1="20" y1="20" x2="16.2" y2="16.2"></line>
+          </svg>
+        </button>
+
+        <div class="quality-pill-wrap">
+          <button type="button" class="quality-pill" id="globalQualityBtn" title="Batas resolusi maksimal 720p">
+            <span class="dot-live"></span>
+            <span id="globalQualityLabel">720p HD</span>
+          </button>
+          <div class="quality-popover" id="globalQualityPopover" role="menu" aria-label="Pilih resolusi default">
+            <div class="popover-title">Resolusi Default</div>
+            <div class="popover-cap">Terkunci maksimal di <strong>720p HD</strong></div>
+            <div id="globalQualityOptions" class="quality-options-list"></div>
+          </div>
+        </div>
+
+        <button type="button" class="watchlist-btn" id="openDrawerBtn" aria-label="Buka Daftar Tonton">
+          <svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M19 21l-7-5-7 5V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2z"></path>
+          </svg>
+          <span class="hide-sm">Daftar</span>
+          <span class="badge-count" id="watchlistCount">0</span>
+        </button>
+
+        <button type="button" class="icon-btn mobile-menu-btn" id="mobileMenuBtn" aria-label="Menu navigasi">
+          <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+            <line x1="4" y1="7" x2="20" y2="7"></line>
+            <line x1="4" y1="12" x2="20" y2="12"></line>
+            <line x1="4" y1="17" x2="20" y2="17"></line>
+          </svg>
+        </button>
+      </div>
+    </div>
+    <div class="mobile-nav" id="mobileNav">
+      <a href="#beranda" class="mobile-nav-link">Beranda</a>
+      <a href="#ramai" class="mobile-nav-link">Sedang Ramai</a>
+      <a href="#katalog" class="mobile-nav-link">Genre & Katalog</a>
+      <a href="#jadwal" class="mobile-nav-link">Jadwal Tayang</a>
+      <a href="#legal" class="mobile-nav-link">Platform Legal</a>
+    </div>
+  </header>
+
+  <main>
+    <!-- Hero / Layar Utama -->
+    <section class="hero" id="beranda" aria-label="Tayangan Unggulan">
+      <div class="hero-backdrop" id="heroBackdrop"></div>
+      <div class="hero-vignette"></div>
+      <div class="container hero-content">
+        <div class="hero-meta-top">
+          <span class="tag tag-legal" id="heroPlatformBadge">WeTV Official</span>
+          <span class="tag tag-sub">Sub Indo</span>
+          <span class="tag tag-res">Maks 720p HD</span>
+          <span class="hero-rank-label" id="heroRankLabel">#1 Sedang Ramai Minggu Ini</span>
+        </div>
+
+        <p class="hero-hanzi" id="heroHanzi" aria-hidden="true">斗破苍穹</p>
+        <h1 class="hero-title" id="heroTitle">Battle Through the Heavens</h1>
+
+        <div class="hero-stats" id="heroStats"></div>
+        <p class="hero-synopsis" id="heroSynopsis"></p>
+        <div class="hero-genres" id="heroGenres"></div>
+
+        <div class="hero-actions">
+          <button type="button" class="btn btn-primary" id="heroWatchBtn">
+            <svg viewBox="0 0 24 24" width="18" height="18" fill="currentColor" aria-hidden="true">
+              <polygon points="6,4 20,12 6,20"></polygon>
+            </svg>
+            Tonton Sekarang
+          </button>
+          <a href="#" target="_blank" rel="noopener noreferrer" class="btn btn-secondary" id="heroLegalLink">
+            <svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"></path>
+              <polyline points="15 3 21 3 21 9"></polyline>
+              <line x1="10" y1="14" x2="21" y2="3"></line>
+            </svg>
+            Buka di <span id="heroLegalPlatformName">WeTV</span>
+          </a>
+          <button type="button" class="btn btn-ghost" id="heroBookmarkBtn">
+            <svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M19 21l-7-5-7 5V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2z"></path>
+            </svg>
+            <span id="heroBookmarkLabel">Simpan</span>
+          </button>
+        </div>
+
+        <!-- Hero Controls & Thumbnails -->
+        <div class="hero-controls">
+          <div class="hero-thumbs" id="heroThumbs" role="tablist" aria-label="Pilih sorotan utama"></div>
+          <div class="hero-arrows">
+            <button type="button" class="circle-btn" id="heroPrevBtn" aria-label="Sorotan sebelumnya">
+              <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <polyline points="15 18 9 12 15 6"></polyline>
+              </svg>
+            </button>
+            <button type="button" class="circle-btn" id="heroNextBtn" aria-label="Sorotan berikutnya">
+              <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <polyline points="9 18 15 12 9 6"></polyline>
+              </svg>
+            </button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Sedang Ramai Ditonton -->
+    <section class="section" id="ramai">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <p class="eyebrow">Peringkat Komunitas</p>
+            <h2 class="section-title">Sedang Ramai Ditonton</h2>
+          </div>
+          <div class="section-note">
+            <span class="pulse-dot" aria-hidden="true"></span>
+            Estimasi kurasi mingguan • Terjemahan Bahasa Indonesia
+          </div>
+        </div>
+        <div class="trending-track" id="trendingTrack"></div>
+      </div>
+    </section>
+
+    <!-- Lanjutkan Menonton (ditampilkan bila ada riwayat) -->
+    <section class="section section-compact" id="continueSection" hidden>
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <p class="eyebrow">Riwayat Lokal</p>
+            <h2 class="section-title">Lanjutkan Menonton</h2>
+          </div>
+          <button type="button" class="text-btn" id="clearHistoryBtn">Hapus Riwayat</button>
+        </div>
+        <div class="continue-grid" id="continueGrid"></div>
+      </div>
+    </section>
+
+    <!-- Katalog & Pilihan Genre Beragam -->
+    <section class="section" id="katalog">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <p class="eyebrow">Jelajah Koleksi</p>
+            <h2 class="section-title">Pilihan Genre & Katalog Donghua</h2>
+          </div>
+          <span class="catalog-counter" id="catalogCounter">8 judul tersedia</span>
+        </div>
+
+        <div class="genre-bar" id="genreBar" role="tablist" aria-label="Filter berdasarkan genre"></div>
+
+        <div class="filter-row">
+          <div class="filter-group">
+            <label for="platformFilter">Platform Legal</label>
+            <select id="platformFilter">
+              <option value="Semua">Semua Platform</option>
+              <option value="WeTV">WeTV (Tencent)</option>
+              <option value="Bstation">Bstation (Bilibili)</option>
+              <option value="iQIYI">iQIYI</option>
+              <option value="Youku">Youku</option>
+            </select>
+          </div>
+          <div class="filter-group">
+            <label for="typeFilter">Format Animasi</label>
+            <select id="typeFilter">
+              <option value="Semua">Semua (2D & 3D)</option>
+              <option value="3D CGI">3D CGI</option>
+              <option value="2D">2D</option>
+            </select>
+          </div>
+          <div class="filter-group">
+            <label for="statusFilter">Status</label>
+            <select id="statusFilter">
+              <option value="Semua">Semua Status</option>
+              <option value="Ongoing">Ongoing</option>
+              <option value="Tamat">Tamat</option>
+            </select>
+          </div>
+          <div class="filter-group">
+            <label for="sortFilter">Urutkan</label>
+            <select id="sortFilter">
+              <option value="popular">Paling Ramai</option>
+              <option value="rating">Rating Tertinggi</option>
+              <option value="newest">Terbaru</option>
+              <option value="title">Judul A–Z</option>
+            </select>
+          </div>
+          <button type="button" class="btn-reset-filter" id="resetFiltersBtn">Reset Filter</button>
+        </div>
+
+        <div class="catalog-grid" id="catalogGrid"></div>
+        <div class="empty-state" id="catalogEmpty" hidden>
+          <h3>Tidak ada donghua yang cocok</h3>
+          <p>Coba ganti kombinasi genre, platform legal, atau kata kunci pencarian kamu.</p>
+          <button type="button" class="btn btn-secondary" id="emptyResetBtn">Tampilkan Semua</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- Jadwal Tayang -->
+    <section class="section section-alt" id="jadwal">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <p class="eyebrow">Rilis Mingguan (WIB)</p>
+            <h2 class="section-title">Jadwal Tayang Donghua</h2>
+          </div>
+          <div class="section-note" id="todayLabel">Hari ini: —</div>
+        </div>
+
+        <div class="schedule-tabs" id="scheduleTabs" role="tablist" aria-label="Pilih hari tayang"></div>
+        <div class="schedule-grid" id="scheduleGrid"></div>
+      </div>
+    </section>
+
+    <!-- Direktori Platform Legal -->
+    <section class="section" id="legal">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <p class="eyebrow">Dukung Kreator Resmi</p>
+            <h2 class="section-title">Platform Nonton Donghua Legal</h2>
+          </div>
+          <span class="section-note">Sub Indo • Aman & Berlisensi</span>
+        </div>
+
+        <div class="legal-grid" id="legalGrid"></div>
+
+        <div class="legal-disclaimer">
+          <strong>Catatan Legalitas & Kualitas 720p:</strong>
+          LianHua adalah portal kurasi katalog, jadwal tayang, dan pemutar <em>pratinjau</em> subtitle Bahasa Indonesia dengan batas resolusi maksimal <strong>720p HD</strong> (opsi 360p, 480p, 720p). Kami tidak menyimpan atau menyebarkan tautan bajakan; setiap tombol <strong>"Buka di Platform Resmi"</strong> mengarahkan kamu langsung ke penyedia lisensi resmi seperti WeTV, Bstation, iQIYI, dan Youku.
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <div class="footer-brand">
+        <span class="brand-mark" aria-hidden="true">莲</span>
+        <div>
+          <strong>LianHua Donghua</strong>
+          <p>Portal kurasi donghua legal ber-subtitle Bahasa Indonesia dengan batas resolusi 720p HD.</p>
+        </div>
+      </div>
+      <div class="footer-links">
+        <a href="#beranda">Beranda</a>
+        <a href="#ramai">Sedang Ramai</a>
+        <a href="#katalog">Genre</a>
+        <a href="#jadwal">Jadwal</a>
+        <a href="#legal">Platform Legal</a>
+      </div>
+    </div>
+    <div class="container footer-bottom">
+      <span>© 2026 LianHua Donghua • Hanya mengarahkan ke layanan streaming resmi.</span>
+      <span>Resolusi terkunci maks. 720p HD • Sub Indo Aktif</span>
+    </div>
+  </footer>
+
+  <!-- Modal Pemutar Video & Detail Donghua -->
+  <div class="modal-overlay" id="playerModal" aria-hidden="true" role="dialog" aria-modal="true" aria-labelledby="playerTitle">
+    <div class="player-dialog">
+      <button type="button" class="modal-close" id="closePlayerBtn" aria-label="Tutup pemutar">
+        <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+          <line x1="18" y1="6" x2="6" y2="18"></line>
+          <line x1="6" y1="6" x2="18" y2="18"></line>
+        </svg>
+      </button>
+
+      <div class="player-layout">
+        <!-- Area Layar Video -->
+        <div class="player-stage-wrap">
+          <div class="video-stage" id="videoStage">
+            <canvas id="previewCanvas" width="1280" height="720" aria-label="Layar pemutar pratinjau donghua"></canvas>
+
+            <div class="stage-top-badges">
+              <span class="stage-pill stage-pill-legal">
+                <span class="dot-live"></span> Mode Pratinjau Legal
+              </span>
+              <span class="stage-pill" id="stageResBadge">720p HD • 2.4 Mbps</span>
+              <span class="stage-pill" id="stageSubBadge">SUB ID</span>
+            </div>
+
+            <div class="stage-big-play" id="stageBigPlay" aria-label="Putar atau jeda">
+              <svg viewBox="0 0 24 24" width="32" height="32" fill="currentColor">
+                <polygon points="7,4 21,12 7,20"></polygon>
+              </svg>
+            </div>
+
+            <!-- Overlay Subtitle Bahasa Indonesia -->
+            <div class="subtitle-layer" id="subtitleLayer" aria-live="polite">
+              <div class="subtitle-text sub-size-md" id="subtitleId"></div>
+              <div class="subtitle-pinyin" id="subtitlePinyin"></div>
+            </div>
+
+            <!-- Controls Bar -->
+            <div class="player-controls" id="playerControls">
+              <div class="progress-wrap" id="progressWrap" role="slider" aria-label="Posisi waktu pemutaran" aria-valuemin="0" aria-valuemax="30" aria-valuenow="0" tabindex="0">
+                <div class="progress-track">
+                  <div class="progress-buffered"></div>
+                  <div class="progress-fill" id="progressFill"></div>
+                </div>
+              </div>
+
+              <div class="controls-row">
+                <div class="controls-left">
+                  <button type="button" class="ctrl-btn" id="playPauseBtn" title="Putar / Jeda (Space)" aria-label="Putar atau jeda">
+                    <svg id="playIcon" viewBox="0 0 24 24" width="20" height="20" fill="currentColor">
+                      <polygon points="6,4 20,12 6,20"></polygon>
+                    </svg>
+                    <svg id="pauseIcon" viewBox="0 0 24 24" width="20" height="20" fill="currentColor" hidden>
+                      <rect x="6" y="4" width="4" height="16"></rect>
+                      <rect x="14" y="4" width="4" height="16"></rect>
+                    </svg>
+                  </button>
+                  <button type="button" class="ctrl-btn" id="rewindBtn" title="Mundur 5 detik" aria-label="Mundur 5 detik">-5s</button>
+                  <button type="button" class="ctrl-btn" id="forwardBtn" title="Maju 5 detik" aria-label="Maju 5 detik">+5s</button>
+                  <span class="time-display"><span id="currentTimeLabel">00:00</span> / <span id="durationLabel">00:30</span></span>
+                </div>
+
+                <div class="controls-right">
+                  <!-- Subtitle Toggle -->
+                  <div class="ctrl-popover-wrap">
+                    <button type="button" class="ctrl-chip active" id="subMenuBtn" title="Pengaturan Subtitle (C)">CC ID</button>
+                    <div class="ctrl-popover" id="subPopover">
+                      <div class="popover-title">Terjemahan / Subtitle</div>
+                      <button type="button" class="pop-option active" data-sub="id">Bahasa Indonesia</button>
+                      <button type="button" class="pop-option" data-sub="dual">Dwi-bahasa (ID + Pinyin)</button>
+                      <button type="button" class="pop-option" data-sub="off">Nonaktifkan Subtitle</button>
+                      <div class="popover-divider"></div>
+                      <div class="popover-title">Ukuran Teks</div>
+                      <div class="size-row">
+                        <button type="button" class="size-chip" data-size="sm">Kecil</button>
+                        <button type="button" class="size-chip active" data-size="md">Sedang</button>
+                        <button type="button" class="size-chip" data-size="lg">Besar</button>
+                      </div>
+                    </div>
+                  </div>
+
+                  <!-- Resolution Cap 720p Switcher -->
+                  <div class="ctrl-popover-wrap">
+                    <button type="button" class="ctrl-chip res-chip" id="resMenuBtn" title="Resolusi maksimal 720p HD">720p</button>
+                    <div class="ctrl-popover" id="resPopover">
+                      <div class="popover-title">Pilih Resolusi</div>
+                      <div class="popover-cap">Maksimal dikunci di <strong>720p HD</strong></div>
+                      <div id="playerResOptions"></div>
+                    </div>
+                  </div>
+
+                  <!-- Speed -->
+                  <button type="button" class="ctrl-chip" id="speedBtn" title="Kecepatan putar">1x</button>
+
+                  <!-- Fullscreen -->
+                  <button type="button" class="ctrl-btn" id="fullscreenBtn" title="Layar penuh (F)" aria-label="Layar penuh">
+                    <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                      <polyline points="15 3 21 3 21 9"></polyline>
+                      <polyline points="9 21 3 21 3 15"></polyline>
+                      <line x1="21" y1="3" x2="14" y2="10"></line>
+                      <line x1="3" y1="21" x2="10" y2="14"></line>
+                    </svg>
+                  </button>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="player-legal-banner">
+            <div>
+              <strong>Pratinjau Interaktif & Terjemahan ID</strong>
+              <span>Untuk menonton episode penuh dengan aman & legal, lanjutkan di <strong id="playerPlatformText">WeTV</strong>.</span>
+            </div>
+            <a href="#" target="_blank" rel="noopener noreferrer" class="btn btn-primary btn-sm" id="playerOfficialLink">
+              Tonton Episode Penuh (Legal)
+            </a>
+          </div>
+        </div>
+
+        <!-- Info & Daftar Episode -->
+        <aside class="player-sidebar">
+          <div class="sidebar-top">
+            <span class="tag tag-legal" id="playerPlatformBadge">WeTV</span>
+            <span class="tag tag-sub" id="playerStatusBadge">Ongoing</span>
+            <span class="tag tag-res">Maks 720p</span>
+          </div>
+          <h2 id="playerTitle">Judul Donghua</h2>
+          <p class="player-alt" id="playerAltTitle"></p>
+
+          <div class="player-rating-row">
+            <span class="star-score" id="playerRating">★ 9.4</span>
+            <span id="playerStudio">Studio</span>
+            <span id="playerSchedule">Jadwal</span>
+          </div>
+
+          <p class="player-synopsis" id="playerSynopsis"></p>
+          <div class="player-genres" id="playerGenres"></div>
+
+          <div class="player-actions-mini">
+            <button type="button" class="btn btn-ghost btn-sm" id="playerBookmarkBtn">Simpan ke Daftar</button>
+            <button type="button" class="btn btn-ghost btn-sm" id="playerRemindBtn">Ingatkan Jadwal</button>
+          </div>
+
+          <div class="episode-block">
+            <div class="episode-head">
+              <h3>Pilih Episode</h3>
+              <span id="episodeCountLabel">3 ep pratinjau</span>
+            </div>
+            <div class="episode-list" id="episodeList"></div>
+          </div>
+        </aside>
+      </div>
+    </div>
+  </div>
+
+  <!-- Search Modal -->
+  <div class="modal-overlay" id="searchModal" aria-hidden="true" role="dialog" aria-modal="true" aria-label="Pencarian Donghua">
+    <div class="search-dialog">
+      <div class="search-input-row">
+        <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+          <circle cx="11" cy="11" r="7"></circle>
+          <line x1="20" y1="20" x2="16.2" y2="16.2"></line>
+        </svg>
+        <input type="search" id="searchInput" placeholder="Cari judul, Hanzi, studio, genre, atau platform legal..." autocomplete="off" />
+        <button type="button" class="kbd-close" id="closeSearchBtn">Esc</button>
+      </div>
+      <div class="search-results" id="searchResults"></div>
+    </div>
+  </div>
+
+  <!-- Drawer Daftar Tonton & Pengingat -->
+  <div class="drawer-overlay" id="watchlistDrawer" aria-hidden="true" role="dialog" aria-modal="true" aria-label="Daftar Tonton Saya">
+    <div class="drawer-panel">
+      <div class="drawer-head">
+        <h2>Daftar & Pengingat Saya</h2>
+        <button type="button" class="icon-btn" id="closeDrawerBtn" aria-label="Tutup daftar">
+          <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+            <line x1="18" y1="6" x2="6" y2="18"></line>
+            <line x1="6" y1="6" x2="18" y2="18"></line>
+          </svg>
+        </button>
+      </div>
+      <div class="drawer-tabs">
+        <button type="button" class="drawer-tab active" data-drawer-tab="watchlist">Daftar Tonton</button>
+        <button type="button" class="drawer-tab" data-drawer-tab="reminders">Pengingat Tayang</button>
+      </div>
+      <div class="drawer-body" id="drawerBody"></div>
+    </div>
+  </div>
+
+  <!-- Toast Notification -->
+  <div class="toast-container" id="toastContainer" aria-live="polite"></div>
+
+  <script src="data.js"></script>
+  <script src="app.js"></script>
 </body>
 </html>
