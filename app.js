@@ -817,8 +817,6 @@
     $("#durationLabel").textContent = formatTime(PREVIEW_DURATION);
     $("#playIcon").style.display = p.playing ? "none" : "block";
     $("#pauseIcon").style.display = p.playing ? "block" : "none";
-    $("#playIcon").hidden = p.playing;
-    $("#pauseIcon").hidden = !p.playing;
     $("#stageBigPlay").classList.toggle("hidden", p.playing);
     updateSubtitleDisplay();
   };
